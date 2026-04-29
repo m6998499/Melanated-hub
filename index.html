@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melanated Unity Hub | Global News Channel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom color palette */
+        .bg-unity-dark { background-color: #121212; }
+        .bg-unity-panel { background-color: #1e1e1e; }
+        .text-unity-gold { color: #d4af37; }
+        .bg-unity-gold { background-color: #d4af37; }
+        .border-unity-gold { border-color: #d4af37; }
+        
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-fade {
+            display: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-unity-dark text-white min-h-screen flex flex-col selection:bg-unity-gold selection:text-black">
+
+    <!-- Header -->
+    <header class="p-6 border-b border-gray-800 text-center bg-black bg-opacity-40">
+        <h1 class="text-3xl md:text-4xl font-bold text-unity-gold tracking-wide">🌍 Melanated Unity Hub</h1>
+        <p class="text-gray-400 mt-2 text-sm md:text-base">Empowerment, History, and Global Connection</p>
+    </header>
+
+    <!-- LANDING PAGE / OPT-IN -->
+    <main id="landing-page" class="flex-grow flex items-center justify-center p-6 fade-in">
+        <div class="bg-unity-panel p-8 md:p-10 rounded-2xl shadow-2xl border border-gray-800 max-w-lg w-full text-center">
+            <span class="text-5xl block mb-4">✊🏾</span>
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Join the Movement</h2>
+            <p class="text-gray-300 mb-8 leading-relaxed">
+                Unlock exclusive access to daily affirmations, global diaspora history trivia, and resources designed to protect your peace and build community wealth.
+            </p>
+
+            <!-- Formspree Integration -->
+            <form id="optin-form" action="https://formspree.io/f/xojygoqv" method="POST" class="flex flex-col gap-4">
+                <div class="relative">
+                    <input 
+                        type="email" 
+                        name="email" 
+                        required 
+                        placeholder="Enter your best email address" 
+                        class="w-full px-5 py-4 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-unity-gold focus:ring-1 focus:ring-unity-gold transition"
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    id="submit-btn"
+                    class="w-full px-6 py-4 bg-unity-gold text-black text-lg font-bold rounded-xl shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition transform hover:-translate-y-1 flex justify-center items-center gap-2"
+                >
+                    <span>Unlock The Hub</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <p id="form-error" class="text-red-400 text-sm hidden mt-2">There was an issue joining. Please try again.</p>
+            </form>
+            
+            <p class="text-gray-500 text-xs mt-6">We respect your privacy. No spam, just empowerment.</p>
+        </div>
+    </main>
+
+    <!-- MAIN APP HUB (Hidden until opted in) -->
+    <main id="main-app" class="hidden-fade flex-grow flex flex-col w-full">
+        <!-- Navigation -->
+        <nav class="flex justify-center gap-4 p-4 bg-black bg-opacity-30">
+            <button onclick="showTab('uplift')" id="btn-uplift" class="px-5 py-2 rounded-full bg-unity-gold text-black font-semibold transition hover:opacity-80 shadow-md">Daily Uplift</button>
+            <button onclick="showTab('trivia')" id="btn-trivia" class="px-5 py-2 rounded-full bg-unity-panel text-white font-semibold transition hover:bg-gray-700 border border-gray-700">Knowledge Check</button>
+        </nav>
+
+        <div class="flex-grow p-6 flex flex-col items-center justify-center max-w-2xl mx-auto w-full">
+            
+            <!-- Tab 1: Daily Uplift -->
+            <section id="tab-uplift" class="w-full text-center fade-in">
+                <div class="bg-unity-panel p-8 rounded-2xl shadow-lg border border-gray-800">
+                    <span class="text-5xl">✨</span>
+                    <h2 class="text-2xl font-semibold mb-6 mt-2">Word of the Day</h2>
+                    
+                    <blockquote id="quote-display" class="text-xl md:text-2xl font-light italic text-gray-200 mb-6 min-h-[100px] flex items-center justify-center">
+                        Loading today's message...
+                    </blockquote>
+                    <p id="author-display" class="text-unity-gold font-bold mb-8 uppercase tracking-wider"></p>
+                    
+                    <button onclick="generateQuote()" class="px-8 py-3 bg-gray-800 border border-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
+                        Give me another one
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tab 2: Trivia Game -->
+            <section id="tab-trivia" class="w-full hidden">
+                <div class="bg-unity-panel p-8 rounded-2xl shadow-lg border border-gray-800">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                        <h2 class="text-2xl font-semibold">Global History</h2>
+                        <span id="score-display" class="text-unity-gold font-bold bg-gray-900 px-4 py-1 rounded-full border border-gray-700">Score: 0</span>
+                    </div>
+
+                    <div id="trivia-container">
+                        <p id="question-text" class="text-lg md:text-xl mb-6 text-gray-200 leading-relaxed"></p>
+                        <div id="options-container" class="flex flex-col gap-3">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+
+                    <div id="trivia-result" class="hidden text-center mt-6 p-4 bg-gray-900 rounded-xl border border-gray-800">
+                        <h3 id="result-message" class="text-2xl font-bold mb-2"></h3>
+                        <p id="result-explanation" class="text-gray-400 mb-6"></p>
+                        <button onclick="nextQuestion()" id="next-btn" class="px-8 py-3 bg-unity-gold text-black font-bold rounded-lg transition hover:opacity-80 shadow-lg">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-6 text-center text-gray-500 text-sm border-t border-gray-800 bg-black bg-opacity-40">
+        <p>Created for the Melanated Unity Global News Channel Community.</p>
+        <p class="mt-1">Circulate the dollar. Spread the knowledge.</p>
+    </footer>
+
+    <script>
+        // --- Form Submission Logic (AJAX with Formspree) ---
+        const form = document.getElementById("optin-form");
+        const landingPage = document.getElementById("landing-page");
+        const mainApp = document.getElementById("main-app");
+        const submitBtn = document.getElementById("submit-btn");
+        const formError = document.getElementById("form-error");
+
+        // Check if user has already opted in previously
+        if (localStorage.getItem("unity_hub_access") === "true") {
+            showApp();
+        }
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            
+            // UI Loading state
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = "Verifying...";
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-70", "cursor-not-allowed");
+            formError.classList.add("hidden");
+
+            const data = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    // Save to local storage so they don't have to opt-in again tomorrow
+                    localStorage.setItem("unity_hub_access", "true");
+                    // Clear form
+                    form.reset();
+                    // Transition pages
+                    transitionToApp();
+                } else {
+                    throw new Error("Form submission rejected.");
+                }
+            } catch (error) {
+                console.error("Submission error:", error);
+                formError.classList.remove("hidden");
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-70", "cursor-not-allowed");
+            }
+        });
+
+        function transitionToApp() {
+            landingPage.classList.remove('fade-in');
+            landingPage.style.animation = "fadeOut 0.4s ease-out forwards";
+            
+            setTimeout(() => {
+                landingPage.classList.add('hidden');
+                showApp();
+            }, 400);
+        }
+
+        function showApp() {
+            landingPage.classList.add('hidden');
+            mainApp.classList.remove('hidden-fade');
+            mainApp.classList.add('fade-in');
+            generateQuote(); // Load the first quote
+        }
+
+        // Add a fadeOut keyframe dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0.95); }
+            }
+        `;
+        document.head.appendChild(style);
+
+
+        // --- App Functionality (Quotes & Trivia) ---
+
+        function showTab(tabName) {
+            document.getElementById('tab-uplift').classList.add('hidden');
+            document.getElementById('tab-trivia').classList.add('hidden');
+            
+            document.getElementById('btn-uplift').className = "px-5 py-2 rounded-full bg-unity-panel text-white font-semibold transition hover:bg-gray-700 border border-gray-700";
+            document.getElementById('btn-trivia').className = "px-5 py-2 rounded-full bg-unity-panel text-white font-semibold transition hover:bg-gray-700 border border-gray-700";
+
+            if (tabName === 'uplift') {
+                document.getElementById('tab-uplift').classList.remove('hidden');
+                document.getElementById('tab-uplift').classList.add('fade-in');
+                document.getElementById('btn-uplift').className = "px-5 py-2 rounded-full bg-unity-gold text-black font-semibold transition hover:opacity-80 shadow-md";
+            } else {
+                document.getElementById('tab-trivia').classList.remove('hidden');
+                document.getElementById('tab-trivia').classList.add('fade-in');
+                document.getElementById('btn-trivia').className = "px-5 py-2 rounded-full bg-unity-gold text-black font-semibold transition hover:opacity-80 shadow-md";
+                if(currentQuestionIndex === 0 && score === 0) loadQuestion();
+            }
+        }
+
+        const quotes = [
+            { text: "If you want to go fast, go alone. If you want to go far, go together.", author: "African Proverb" },
+            { text: "I am not African because I was born in Africa but because Africa was born in me.", author: "Kwame Nkrumah" },
+            { text: "A people without the knowledge of their past history, origin and culture is like a tree without roots.", author: "Marcus Garvey" },
+            { text: "There is no weapon more potent than the mind.", author: "Steve Biko" },
+            { text: "Unity is strength, division is weakness.", author: "Swahili Proverb" },
+            { text: "We are each other's harvest; we are each other's business; we are each other's magnitude and bond.", author: "Gwendolyn Brooks" }
+        ];
+
+        function generateQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const quote = quotes[randomIndex];
+            
+            const quoteDisplay = document.getElementById('quote-display');
+            const authorDisplay = document.getElementById('author-display');
+            
+            quoteDisplay.style.opacity = 0;
+            authorDisplay.style.opacity = 0;
+            
+            setTimeout(() => {
+                quoteDisplay.textContent = `"${quote.text}"`;
+                authorDisplay.textContent = `- ${quote.author}`;
+                quoteDisplay.style.transition = "opacity 0.5s";
+                authorDisplay.style.transition = "opacity 0.5s";
+                quoteDisplay.style.opacity = 1;
+                authorDisplay.style.opacity = 1;
+            }, 200);
+        }
+
+        const triviaData = [
+            {
+                question: "Which nation was the first free Black republic in the world, gaining independence in 1804?",
+                options: ["Ethiopia", "Haiti", "Liberia", "Jamaica"],
+                answer: 1,
+                explanation: "Haiti gained its independence in 1804 following a successful revolution led by self-liberated slaves against French colonial rule."
+            },
+            {
+                question: "What is the name of the ancient African university located in Mali, known as one of the world's oldest centers of learning?",
+                options: ["University of Timbuktu (Sankore)", "Library of Alexandria", "University of Al-Karaouine", "Great Zimbabwe"],
+                answer: 0,
+                explanation: "The University of Sankore in Timbuktu, Mali, was a major intellectual and spiritual center in the 15th and 16th centuries."
+            },
+            {
+                question: "Which pan-African leader founded the Universal Negro Improvement Association (UNIA)?",
+                options: ["W.E.B. Du Bois", "Patrice Lumumba", "Marcus Garvey", "Thomas Sankara"],
+                answer: 2,
+                explanation: "Marcus Garvey founded the UNIA in 1914 to promote global Black unity, economic independence, and the return to Africa movement."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= triviaData.length) {
+                showFinalScore();
+                return;
+            }
+
+            const currentQ = triviaData[currentQuestionIndex];
+            document.getElementById('question-text').textContent = currentQ.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentQ.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = "w-full text-left p-4 rounded-xl bg-gray-800 border border-gray-700 hover:bg-gray-700 hover:border-unity-gold transition duration-200 text-lg";
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById('trivia-result').classList.add('hidden');
+            document.getElementById('options-container').classList.remove('pointer-events-none');
+        }
+
+        function checkAnswer(selectedIndex) {
+            const currentQ = triviaData[currentQuestionIndex];
+            const optionsContainer = document.getElementById('options-container');
+            const buttons = optionsContainer.getElementsByTagName('button');
+            
+            optionsContainer.classList.add('pointer-events-none');
+
+            const resultDiv = document.getElementById('trivia-result');
+            const resultMsg = document.getElementById('result-message');
+            const resultExp = document.getElementById('result-explanation');
+
+            if (selectedIndex === currentQ.answer) {
+                buttons[selectedIndex].classList.replace('bg-gray-800', 'bg-green-900');
+                buttons[selectedIndex].classList.replace('border-gray-700', 'border-green-500');
+                score++;
+                document.getElementById('score-display').textContent = `Score: ${score}`;
+                resultMsg.textContent = "✅ Correct!";
+                resultMsg.className = "text-2xl font-bold mb-2 text-green-500";
+            } else {
+                buttons[selectedIndex].classList.replace('bg-gray-800', 'bg-red-900');
+                buttons[selectedIndex].classList.replace('border-gray-700', 'border-red-500');
+                buttons[currentQ.answer].classList.replace('bg-gray-800', 'bg-green-900');
+                buttons[currentQ.answer].classList.replace('border-gray-700', 'border-green-500');
+                
+                resultMsg.textContent = "❌ Incorrect";
+                resultMsg.className = "text-2xl font-bold mb-2 text-red-500";
+            }
+
+            resultExp.textContent = currentQ.explanation;
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add('fade-in');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function showFinalScore() {
+            document.getElementById('question-text').textContent = "Knowledge Check Complete!";
+            document.getElementById('options-container').innerHTML = '';
+            
+            const resultDiv = document.getElementById('trivia-result');
+            const resultMsg = document.getElementById('result-message');
+            const resultExp = document.getElementById('result-explanation');
+            const nextBtn = document.getElementById('next-btn');
+
+            resultMsg.textContent = `You scored ${score} out of ${triviaData.length}!`;
+            resultMsg.className = "text-3xl font-bold mb-2 text-unity-gold";
+            resultExp.textContent = "Thank you for engaging with your history. Keep learning and building our global community.";
+            
+            nextBtn.textContent = "Play Again";
+            nextBtn.onclick = () => {
+                currentQuestionIndex = 0;
+                score = 0;
+                document.getElementById('score-display').textContent = `Score: 0`;
+                nextBtn.onclick = nextQuestion;
+                loadQuestion();
+            };
+            
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+
+```
